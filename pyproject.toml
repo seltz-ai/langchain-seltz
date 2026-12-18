@@ -1,0 +1,99 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-seltz"
+version = "0.1.0"
+description = "An integration package connecting Seltz and LangChain"
+readme = "README.md"
+authors = [{ name = "Seltz", email = "support@seltz.ai" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<4.0"
+dependencies = [
+    "langchain-core>=1.0.0,<2.0.0",
+    "seltz>=1.12.0,<2.0.0",
+    "typing-extensions>=4.7.0",
+]
+keywords = ["langchain", "seltz", "search", "web-search", "agents", "rag"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+
+[project.urls]
+Homepage = "https://seltz.ai"
+Documentation = "https://docs.seltz.ai/integrations/langchain"
+Source = "https://github.com/seltz-ai/langchain-seltz"
+Issues = "https://github.com/seltz-ai/langchain-seltz/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+    "langchain-tests>=1.0.0,<2.0.0",
+]
+lint = ["ruff>=0.13.1,<0.14.0"]
+typing = ["mypy>=1.10.0,<2.0.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_seltz"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+strict_optional = true
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "A",     # flake8-builtins
+    "ASYNC", # flake8-async
+    "C4",    # flake8-comprehensions
+    "D",     # pydocstyle
+    "E",     # pycodestyle error
+    "EM",    # flake8-errmsg
+    "F",     # pyflakes
+    "FA",    # flake8-future-annotations
+    "FBT",   # flake8-boolean-trap
+    "I",     # isort
+    "PIE",   # flake8-pie
+    "PERF",  # flake8-perf
+    "RET",   # flake8-return
+    "RUF",   # ruff
+    "S",     # flake8-bandit
+    "SIM",   # flake8-simplify
+    "T20",   # flake8-print
+    "TID",   # flake8-tidy-imports
+    "UP",    # pyupgrade
+    "W",     # pycodestyle warning
+]
+ignore = [
+    "RUF012", # Doesn't play well with Pydantic
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+ignore-var-parameters = true
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = [
+    "D",    # Test docstrings are optional
+    "S101", # Tests need assertions
+]
+
+[tool.coverage.run]
+omit = ["tests/*"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --durations=5"
+markers = [
+    "compile: placeholder test used to compile integration tests without running them",
+]
+asyncio_mode = "auto"
