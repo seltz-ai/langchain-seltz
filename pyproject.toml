@@ -31,11 +31,11 @@ Issues = "https://github.com/seltz-ai/langchain-seltz/issues"
 
 [dependency-groups]
 test = [
-    "pytest>=9.0.3,<9.1.0",
+    "pytest>=9.2.0,<9.3.0",
     "pytest-asyncio>=0.24.0,<2.0.0",
     "langchain-tests>=1.0.0,<2.0.0",
 ]
-lint = ["ruff>=0.13.1,<0.14.0"]
+lint = ["ruff>=0.17.8,<0.18.0"]
 typing = ["mypy>=1.10.0,<2.0.0"]
 
 [tool.hatch.build.targets.wheel]
