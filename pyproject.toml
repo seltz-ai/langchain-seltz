@@ -36,7 +36,7 @@ test = [
     "langchain-tests>=1.0.0,<2.0.0",
 ]
 lint = ["ruff>=0.13.1,<0.14.0"]
-typing = ["mypy>=1.10.0,<2.0.0"]
+typing = ["mypy>=2.5.0,<2.6.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["langchain_seltz"]
